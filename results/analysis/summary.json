@@ -1,0 +1,8 @@
+{
+  "bootstrap_B": 2000,
+  "seed": 0,
+  "prompt_version": "p1",
+  "dataset_sha256": "e2a8400d3ee899238e18bdcdf6a0df7a40d2d479fb43d1048ba0d0310a876a51",
+  "n_tasks_dataset": 184,
+  "status": "no verdicts found"
+}

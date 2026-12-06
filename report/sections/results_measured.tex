@@ -1,0 +1,138 @@
+% Results when real judge runs exist (read via \ifjudgeruns in report.tex).
+\subsection{Setup check: the published baseline}
+
+\begin{table}[h]
+\centering\small
+\caption{GPT-4o, Algorithm-Generated subset, with ground truth, each protocol in its released format, one sample.
+Ours: mean [95\% bootstrap CI] in \%. Content-blind baselines are computed from the data.}
+\label{tab:base}
+\begin{tabular}{@{}lrlrl@{}}
+\toprule
+Protocol & Agent (published) & Agent (ours) & Step (published) & Step (ours)\\
+\midrule
+\AAO{} & 54.3 & \jr{base/all_at_once/agent} & 12.5 & \jr{base/all_at_once/step}\\
+\SBS{} & 35.2 & \jr{base/step_by_step/agent} & 25.5 & \jr{base/step_by_step/step}\\
+\BS{} & 44.1 & \jr{base/binary_search/agent} & 24.0 & \jr{base/binary_search/step}\\
+Random guess & 29.1 & \jr{blind/random/AG/agent} & 19.1 & \jr{blind/random/AG/step}\\
+Always last step / first step & -- & -- & -- & \jr{blind/laststep/AG/step} / \jr{blind/firststep/AG/step}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:base} compares our GPT-4o runs with \ww{} Table~1. The published values come from one run and have no
+interval. Our values have intervals of roughly $\pm$\jr{val/hw/126} points on the 126 Algorithm-Generated tasks, so
+a published value inside our interval is consistent with our harness. Differences (ours $-$ published): \AAO{}
+\jr{base/all_at_once/agent/delta}/\jr{base/all_at_once/step/delta}, \SBS{}
+\jr{base/step_by_step/agent/delta}/\jr{base/step_by_step/step/delta}, \BS{}
+\jr{base/binary_search/agent/delta}/\jr{base/binary_search/step/delta} points (agent/step). Our prompts reword the
+released ones and the GPT-4o snapshot may differ from the one \ww{} used, so we expect agreement within the intervals,
+not exact equality.
+
+\subsection{Which change moves the verdict?}
+
+\begin{table}[h]
+\centering\small
+\caption{Factor disagreement $D_X$ and excess over sampling noise $\Delta_X$, in \% with 95\% CIs over tasks. A row is
+computed only where at least two levels of the factor were run.}
+\label{tab:factors}
+\begin{tabular}{@{}lllllr@{}}
+\toprule
+Factor changed & $D$ agent & $\Delta$ agent & $D$ step & $\Delta$ step & Tasks\\
+\midrule
+Sample (same input) & \jr{fac/sample/agent/D} & -- & \jr{fac/sample/step/D} & -- & \jr{fac/sample/agent/n}\\
+Log format & \jr{fac/fmt/agent/D} & \jr{fac/fmt/agent/ex} \jr{fac/fmt/agent/exci} & \jr{fac/fmt/step/D} & \jr{fac/fmt/step/ex} \jr{fac/fmt/step/exci} & \jr{fac/fmt/agent/n}\\
+Protocol & \jr{fac/protocol/agent/D} & \jr{fac/protocol/agent/ex} \jr{fac/protocol/agent/exci} & \jr{fac/protocol/step/D} & \jr{fac/protocol/step/ex} \jr{fac/protocol/step/exci} & \jr{fac/protocol/agent/n}\\
+Judge model & \jr{fac/judge/agent/D} & \jr{fac/judge/agent/ex} \jr{fac/judge/agent/exci} & \jr{fac/judge/step/D} & \jr{fac/judge/step/ex} \jr{fac/judge/step/exci} & \jr{fac/judge/agent/n}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A fresh sample of the same judge on the same input changes the blamed agent in \jr{fac/sample/agent/D/m}\% of pairs
+and the blamed step in \jr{fac/sample/step/D/m}\% (Table~\ref{tab:factors}). This is the noise floor that every other
+contrast contains. Beyond it, the largest excess effect on the agent comes from the \jr{fac/top/agent}
+($\Delta=\jr{fac/top/agent/ex}$ points) and on the step from the \jr{fac/top/step} ($\Delta=\jr{fac/top/step/ex}$). An
+excess interval that contains zero means that changing the factor did not shift the verdict beyond what resampling
+alone does.
+
+\subsection{How steady is one judge, and do judges agree?}
+
+\begin{table}[h]
+\centering\small
+\caption{Accuracy on all 184 tasks (mean of $K=5$ samples; \% with 95\% CIs) and self-agreement (\% of tasks on which
+all 5 samples agree; intervals in \code{self\_agreement.csv}).}
+\label{tab:steady}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Judge, protocol, format & Agent acc. & Step acc. & Self-agr. agent & Self-agr. step\\
+\midrule
+GPT-4o, \AAO{}, raw & \jr{acc/gpt-4o/all_at_once/raw/all/agent} & \jr{acc/gpt-4o/all_at_once/raw/all/step} & \jr{self/gpt-4o/all_at_once/raw/agent/m} & \jr{self/gpt-4o/all_at_once/raw/step/m}\\
+GPT-4o, \AAO{}, numbered & \jr{acc/gpt-4o/all_at_once/numbered/all/agent} & \jr{acc/gpt-4o/all_at_once/numbered/all/step} & \jr{self/gpt-4o/all_at_once/numbered/agent/m} & \jr{self/gpt-4o/all_at_once/numbered/step/m}\\
+Sonnet 5.5, \AAO{}, raw & \jr{acc/sonnet-5.5/all_at_once/raw/all/agent} & \jr{acc/sonnet-5.5/all_at_once/raw/all/step} & \jr{self/sonnet-5.5/all_at_once/raw/agent/m} & \jr{self/sonnet-5.5/all_at_once/raw/step/m}\\
+Sonnet 5.5, \AAO{}, numbered & \jr{acc/sonnet-5.5/all_at_once/numbered/all/agent} & \jr{acc/sonnet-5.5/all_at_once/numbered/all/step} & \jr{self/sonnet-5.5/all_at_once/numbered/agent/m} & \jr{self/sonnet-5.5/all_at_once/numbered/step/m}\\
+Haiku 5.5, \AAO{}, raw & \jr{acc/haiku-5.5/all_at_once/raw/all/agent} & \jr{acc/haiku-5.5/all_at_once/raw/all/step} & \jr{self/haiku-5.5/all_at_once/raw/agent/m} & \jr{self/haiku-5.5/all_at_once/raw/step/m}\\
+Haiku 5.5, \AAO{}, numbered & \jr{acc/haiku-5.5/all_at_once/numbered/all/agent} & \jr{acc/haiku-5.5/all_at_once/numbered/all/step} & \jr{self/haiku-5.5/all_at_once/numbered/agent/m} & \jr{self/haiku-5.5/all_at_once/numbered/step/m}\\
+Haiku 5.5, \BS{}, raw & \jr{acc/haiku-5.5/binary_search/raw/all/agent} & \jr{acc/haiku-5.5/binary_search/raw/all/step} & \jr{self/haiku-5.5/binary_search/raw/agent/m} & \jr{self/haiku-5.5/binary_search/raw/step/m}\\
+Haiku 5.5, \SBS{}, numbered & \jr{acc/haiku-5.5/step_by_step/numbered/all/agent} & \jr{acc/haiku-5.5/step_by_step/numbered/all/step} & \jr{self/haiku-5.5/step_by_step/numbered/agent/m} & \jr{self/haiku-5.5/step_by_step/numbered/step/m}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:steady} puts accuracy next to self-agreement, because a judge can be accurate on average and still
+unstable on individual tasks. Across the three judges on \AAO{}, Fleiss' $\kappa$ on the majority verdicts is
+\jr{kappa/all_at_once/raw/agent} \jr{kappa/all_at_once/raw/agent/ci} for the agent and
+\jr{kappa/all_at_once/raw/step} \jr{kappa/all_at_once/raw/step/ci} for the step on raw logs, and
+\jr{kappa/all_at_once/numbered/agent} / \jr{kappa/all_at_once/numbered/step} on numbered logs (0 is chance level, 1 is
+perfect agreement).
+
+\subsection{Noise or ambiguity?}
+
+\begin{table}[h]
+\centering\small
+\caption{Between-sample flip rate $F_t$ on MP-Bench logs where all three annotators agree on the earliest failing step
+(unanimous) versus logs where they do not (disputed); all available cells, \% with 95\% CIs. ``Unan.\ share of
+flips'': share of logs with any flip that are unanimous. $\rho$: Spearman correlation of $F_t$ with graded agreement.}
+\label{tab:amb}
+\footnotesize
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Target & Unanimous & Disputed & Disputed $-$ unanimous & Perm.\ $p$ & Unan.\ share of flips & $\rho$\\
+\midrule
+Agent & \jr{amb/agent/u} & \jr{amb/agent/d} & \jr{amb/agent/diff} \jr{amb/agent/diffci} & \jr{amb/agent/p} & \jr{amb/agent/shareu}\% & \jr{amb/agent/rho}\\
+Step & \jr{amb/step/u} & \jr{amb/step/d} & \jr{amb/step/diff} \jr{amb/step/diffci} & \jr{amb/step/p} & \jr{amb/step/shareu}\% & \jr{amb/step/rho}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If judge instability only reflected genuine ambiguity, flips would concentrate on disputed logs and be rare on
+unanimous ones. Table~\ref{tab:amb} tests this. Flips on unanimous logs, \jr{amb/agent/shareu}\% of agent-flipping logs,
+cannot be explained by human-level ambiguity and are judge noise. With 40 unanimous logs, only differences of about
+\jr{val/mde/20} points or more are reliably detectable (\S\ref{sec:val}), so a non-significant difference here is weak
+evidence of no difference, not evidence of equality.
+
+\subsection{How many runs, and two cheap fixes}
+\label{sec:implications}
+
+With one sample, the verdict matches the \jr{runs/K}-sample majority on \jr{runs/agent/k1}\% of tasks for the agent and
+\jr{runs/step/k1}\% for the step (Fig.~\ref{fig:runs}). The curve reaches 90\% at $k=\jr{runs/agent/k90}$ (agent) and
+$k=\jr{runs/step/k90}$ (step), and 95\% at $k=\jr{runs/agent/k95}$ and $k=\jr{runs/step/k95}$. A five-sample majority
+changes Haiku's \AAO{} agent accuracy on numbered logs by \jr{maj/haiku-5.5/all_at_once/numbered/agent/k5/gain} points
+\jr{maj/haiku-5.5/all_at_once/numbered/agent/k5/gainci} relative to a single sample. Switching from raw to numbered logs
+changes \AAO{} step accuracy by \jr{fmtgain/haiku-5.5/all_at_once/step} points
+\jr{fmtgain/haiku-5.5/all_at_once/step/ci} for Haiku, \jr{fmtgain/gpt-4o/all_at_once/step}
+\jr{fmtgain/gpt-4o/all_at_once/step/ci} for GPT-4o and \jr{fmtgain/sonnet-5.5/all_at_once/step}
+\jr{fmtgain/sonnet-5.5/all_at_once/step/ci} for Sonnet.
+
+\noindent\begin{minipage}[t]{0.45\linewidth}\vspace{0pt}\centering
+\fig{../results/analysis/fig_runs_needed.pdf}{\linewidth}
+\captionof{figure}{Runs-needed curve $R(k)$: share of tasks whose majority over $k$ samples already matches the mode
+of all \jr{runs/K} samples (\jr{runs/cell}).}\label{fig:runs}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+\textbf{Implications: a reporting checklist (D4).} Each item follows from a measurement above.
+(1) Say how many samples each verdict uses, and use enough for a stable majority ($k_{90}=\jr{runs/agent/k90}$ for the
+agent here). (2) Give 95\% intervals over tasks: about $\pm$\jr{val/hw/184} points at 184 tasks, $\pm$\jr{val/hw/58} on
+the Hand-Crafted subset. (3) Report the sample-to-sample flip rate next to accuracy; it is the noise floor of every
+comparison (Table~\ref{tab:factors}). (4) State the protocol, log format and exact returned model ID, since each can
+move the verdict. (5) Report logs that humans dispute separately, and do not score a flip there as a plain error.
+\end{minipage}\par\smallskip
+

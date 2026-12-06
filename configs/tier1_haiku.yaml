@@ -1,0 +1,10 @@
+# Tier 1 (run first). Claude Haiku 5.5, all 3 protocols x 2 log formats x 5 samples, all 184 tasks.
+# Gives: accuracy with CIs, sample / format / protocol effects, self-agreement,
+# noise vs ambiguity, format effect, majority-vote gain.
+name: tier1_haiku
+judges: [haiku-5.5]
+protocols: [all_at_once, binary_search, step_by_step]
+formats: [raw, numbered]
+samples: 5
+concurrency: 16
+max_cost_usd: 40

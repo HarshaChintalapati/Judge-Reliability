@@ -1,0 +1,6 @@
+method: git clone https://github.com/mingyin1/Agents_Failure_Attribution.git
+commit: b2bae5c5b06d681d04ea5e9b63b7a30525c04925
+downloaded_utc: 2026-12-06T22:38:10Z
+algorithm_generated_files: 126
+hand_crafted_files: 58
+dataset_sha256: e2a8400d3ee899238e18bdcdf6a0df7a40d2d479fb43d1048ba0d0310a876a51

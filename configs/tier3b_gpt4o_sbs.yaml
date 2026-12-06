@@ -1,0 +1,8 @@
+# Tier 3b. GPT-4o step-by-step in the released (numbered) format, 1 sample: baseline reproduction.
+name: tier3b_gpt4o_sbs
+judges: [gpt-4o]
+protocols: [step_by_step]
+formats: [numbered]
+samples: 1
+concurrency: 16
+max_cost_usd: 30

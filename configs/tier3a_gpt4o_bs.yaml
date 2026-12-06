@@ -1,0 +1,8 @@
+# Tier 3a. GPT-4o binary search in the released (raw) format, 1 sample: baseline reproduction.
+name: tier3a_gpt4o_bs
+judges: [gpt-4o]
+protocols: [binary_search]
+formats: [raw]
+samples: 1
+concurrency: 8
+max_cost_usd: 20

@@ -1,0 +1,27 @@
+{
+ "is_correct": false,
+ "question_ID": "fixture-Ha-2",
+ "question": "How many files are in the shared folder?",
+ "ground_truth": "12",
+ "history": [
+  {
+   "role": "Orchestrator (thought)",
+   "content": "Ask FileSurfer to list the folder."
+  },
+  {
+   "role": "FileSurfer",
+   "content": "Listing shows 12 files."
+  },
+  {
+   "role": "Orchestrator (thought)",
+   "content": "FileSurfer said 21 files."
+  },
+  {
+   "role": "Assistant",
+   "content": "FINAL ANSWER: 21"
+  }
+ ],
+ "mistake_agent": "Orchestrator",
+ "mistake_step": "2",
+ "mistake_reason": "Misquoted FileSurfer."
+}

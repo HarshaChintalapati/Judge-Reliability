@@ -1,0 +1,10 @@
+# Smoke run with synthetic judges on the 6 test-fixture logs. No API keys, no cost.
+# Writes to results/smoke so it never mixes with real results.
+name: smoke_mock
+judges: [mock-a, mock-b, mock-c]
+protocols: [all_at_once, binary_search, step_by_step]
+formats: [raw, numbered]
+samples: 5
+data_dir: tests/fixtures/whowhen_mini
+out_dir: results/smoke/raw
+concurrency: 4

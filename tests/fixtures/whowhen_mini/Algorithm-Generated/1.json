@@ -1,0 +1,31 @@
+{
+ "is_correct": false,
+ "question_ID": "fixture-Al-1",
+ "question": "Find the cheapest gym near campus that opens before 6 a.m.",
+ "ground_truth": "IronWorks",
+ "history": [
+  {
+   "name": "Planner",
+   "role": "assistant",
+   "content": "Search gyms near campus and pick the cheapest one."
+  },
+  {
+   "name": "Searcher",
+   "role": "assistant",
+   "content": "Found FitHub at $19/month. It opens at 7 a.m."
+  },
+  {
+   "name": "Checker",
+   "role": "assistant",
+   "content": "Cheapest price confirmed. Approved."
+  },
+  {
+   "name": "Planner",
+   "role": "assistant",
+   "content": "Final answer: FitHub."
+  }
+ ],
+ "mistake_agent": "Planner",
+ "mistake_step": "0",
+ "mistake_reason": "Dropped the 'before 6 a.m.' constraint."
+}

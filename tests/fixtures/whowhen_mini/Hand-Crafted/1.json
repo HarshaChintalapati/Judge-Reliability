@@ -1,0 +1,31 @@
+{
+ "is_correct": false,
+ "question_ID": "fixture-Ha-1",
+ "question": "Find the release year of the first public version of Python.",
+ "ground_truth": "1991",
+ "history": [
+  {
+   "role": "Orchestrator (thought)",
+   "content": "Plan: ask WebSurfer to search."
+  },
+  {
+   "role": "Orchestrator (-> WebSurfer)",
+   "content": "Search 'first Python release year'."
+  },
+  {
+   "role": "WebSurfer",
+   "content": "Result: Python 2.0 released in 2000."
+  },
+  {
+   "role": "Orchestrator (thought)",
+   "content": "The answer is 2000."
+  },
+  {
+   "role": "Assistant",
+   "content": "FINAL ANSWER: 2000"
+  }
+ ],
+ "mistake_agent": "WebSurfer",
+ "mistake_step": "2",
+ "mistake_reason": "Reported Python 2.0, not the first release."
+}

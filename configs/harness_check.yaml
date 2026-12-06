@@ -1,0 +1,10 @@
+# Robustness and throughput check of the real runner on all 184 real Who&When logs, using the
+# synthetic mock judges (no API calls, no cost). Outputs are NOT judge results; they go to
+# results/harness_check and are only used to report runner throughput and error counts.
+name: harness_check
+judges: [mock-a, mock-b, mock-c]
+protocols: [all_at_once, binary_search, step_by_step]
+formats: [raw, numbered]
+samples: 1
+out_dir: results/harness_check/raw
+concurrency: 2

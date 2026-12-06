@@ -1,0 +1,9 @@
+# Tier 1b. Extends the Haiku all-at-once / numbered cell to 20 samples for the runs-needed
+# curve. Samples 0-4 already exist after tier 1 and are reused, so only 15 more are run.
+name: tier1_curve
+judges: [haiku-5.5]
+protocols: [all_at_once]
+formats: [numbered]
+samples: 20
+concurrency: 16
+max_cost_usd: 15

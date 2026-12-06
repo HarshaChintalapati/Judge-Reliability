@@ -1,0 +1,27 @@
+{
+ "is_correct": false,
+ "question_ID": "fixture-Al-4",
+ "question": "Convert 5 miles to km (2 decimals).",
+ "ground_truth": "8.05",
+ "history": [
+  {
+   "name": "Planner",
+   "content": "Use 1 mile = 1.609 km."
+  },
+  {
+   "name": "Calculator",
+   "content": "5 * 1.609 = 8.045 -> 8.04"
+  },
+  {
+   "name": "Checker",
+   "content": "Rounding ok."
+  },
+  {
+   "name": "Planner",
+   "content": "Answer 8.04"
+  }
+ ],
+ "mistake_agent": "Calculator",
+ "mistake_step": "1",
+ "mistake_reason": "Wrong rounding."
+}

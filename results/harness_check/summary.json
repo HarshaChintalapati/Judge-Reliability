@@ -1,0 +1,19 @@
+{
+  "verdicts": 3312,
+  "errors": 0,
+  "calls": 14192,
+  "runner_seconds": 2.2,
+  "wall_seconds": 2.3,
+  "cells": 18,
+  "tasks": 184,
+  "calls_per_verdict": {
+    "step_by_step": 7.95,
+    "binary_search": 3.9,
+    "all_at_once": 1.0
+  },
+  "max_calls_one_verdict": {
+    "step_by_step": 119,
+    "binary_search": 8,
+    "all_at_once": 1
+  }
+}

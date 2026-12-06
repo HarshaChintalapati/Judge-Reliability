@@ -1,0 +1,16 @@
+subset_group,baseline,target,acc
+all,random,agent,0.25936029550159984
+all,random,step,0.09524761176609199
+all,first step,step,0.10869565217391304
+all,last step,step,0.043478260869565216
+all,agent of first step,agent,0.33695652173913043
+AG,random,agent,0.2910052910052911
+AG,random,step,0.11996094734189972
+AG,first step,step,0.15873015873015872
+AG,last step,step,0.007936507936507936
+AG,agent of first step,agent,0.49206349206349204
+HC,random,agent,0.19061427078668458
+HC,random,step,0.04156002068761313
+HC,first step,step,0.0
+HC,last step,step,0.1206896551724138
+HC,agent of first step,agent,0.0

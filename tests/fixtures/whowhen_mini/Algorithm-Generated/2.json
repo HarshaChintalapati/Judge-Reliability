@@ -1,0 +1,27 @@
+{
+ "is_correct": false,
+ "question_ID": "fixture-Al-2",
+ "question": "What is 17 * 23?",
+ "ground_truth": "391",
+ "history": [
+  {
+   "name": "Solver",
+   "content": "17 * 23 = 17*20 + 17*3 = 340 + 51."
+  },
+  {
+   "name": "Solver",
+   "content": "340 + 51 = 381."
+  },
+  {
+   "name": "Verifier",
+   "content": "Looks right."
+  },
+  {
+   "name": "Solver",
+   "content": "Answer: 381"
+  }
+ ],
+ "mistake_agent": "Solver",
+ "mistake_step": "1",
+ "mistake_reason": "Addition error."
+}

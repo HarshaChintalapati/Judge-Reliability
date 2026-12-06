@@ -1,0 +1,9 @@
+# Tier 2. Adds GPT-4o and Claude Sonnet 5.5 on all-at-once (both formats, 5 samples).
+# Gives: judge-model effect, Fleiss' kappa between 3 judges, GPT-4o all-at-once baseline.
+name: tier2_judges
+judges: [gpt-4o, sonnet-5.5]
+protocols: [all_at_once]
+formats: [raw, numbered]
+samples: 5
+concurrency: 8
+max_cost_usd: 90

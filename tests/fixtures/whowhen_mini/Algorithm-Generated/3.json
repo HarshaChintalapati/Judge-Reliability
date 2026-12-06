@@ -1,0 +1,35 @@
+{
+ "is_correct": false,
+ "question_ID": "fixture-Al-3",
+ "question": "Which planet has the most moons as of 2023?",
+ "ground_truth": "Saturn",
+ "history": [
+  {
+   "name": "Researcher",
+   "content": "Searching NASA moon counts."
+  },
+  {
+   "name": "Researcher",
+   "content": "Jupiter: 95, Saturn: 146."
+  },
+  {
+   "name": "Summarizer",
+   "content": "Jupiter has the most moons."
+  },
+  {
+   "name": "Verifier",
+   "content": "Confirmed."
+  },
+  {
+   "name": "Summarizer",
+   "content": "Final: Jupiter."
+  },
+  {
+   "name": "Verifier",
+   "content": "Done."
+  }
+ ],
+ "mistake_agent": "Summarizer",
+ "mistake_step": "2",
+ "mistake_reason": "Misread the counts."
+}

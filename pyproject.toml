@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "judge-reliability"
+version = "1.0.0"
+description = "How reliable are LLM judges at failure attribution? Flip rates, agreement and confidence intervals on Who&When."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Sai Sri Harsha Chintalapati"}, {name = "Rishabh Gupta"}, {name = "Srikara Thikireddy"}]
+dependencies = ["numpy", "pandas", "scipy", "matplotlib", "pyyaml", "statsmodels",
+                "openai", "anthropic", "tiktoken"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+jr = "judge_reliability.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
