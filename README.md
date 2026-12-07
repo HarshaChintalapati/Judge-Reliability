@@ -1,7 +1,6 @@
 # Judge-Reliability
 
 **How reliable are AI judges at blaming the right agent?**
-Group 2: Sai Sri Harsha Chintalapati, Rishabh Gupta, Srikara Thikireddy (Fall 2026).
 
 When a team of LLM agents fails, an LLM *judge* reads the log and names the responsible agent and the decisive step (*failure attribution*). On the Who&When benchmark (Zhang et al., ICML 2025), published accuracies come from **one judge call per task with no error bars**. This repository measures and models how often such verdicts **change** when the judge model, the attribution protocol, the random sample or the log format changes. It reports every number with an interval.
 
